@@ -67,7 +67,7 @@ def ResetEndpoint(username):
 # Main Code
 while True:
     ClearScreen()
-    PrintColor("Welcome to the extremely unsecure API hacking thingy!", "green")
+    PrintColor("Welcome to the Automatic Emergency Response System (requires manual input)!", "green")
     print("\nPress N to create a new account")
     print("Press L to log in")
     print("Press Q to quit")
