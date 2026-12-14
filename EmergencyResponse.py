@@ -87,7 +87,7 @@ while True:
             print("\nPress G to get current items")
             print("Press P to post a new item")
             print("Press I to increment an item")
-            PrintColor("Press R to reset all data (OBSOLETE)", "red")
+            PrintColor("Press R to reset all data (Under Construction)", "yellow")
             print("Press Q to quit/log out")
             ui = msvcrt.getch()
             
