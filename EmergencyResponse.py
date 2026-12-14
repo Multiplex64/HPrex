@@ -175,14 +175,14 @@ while True:
 
                         # GUI to show spamming progress
                         ClearScreen()
-                        PrintColor("Spamming...\n" + "Progress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
+                        PrintColor("Spamming...\n" + "Progress: " + {counter} + "/" + {spamNum} + " iterations", "yellow")
                         
                     # Record current time and subtract start time to find duration
                     endTime = datetime.now()
                     duration = round((endTime - startTime).total_seconds(), 3)
                     
                     PrintColor("\nSpam complete!", "green")
-                    print("Operation took " + str(duration) + " seconds")
+                    print("Operation took " + {duration} + " seconds")
                     print("Press any key to continue")
                     
                     msvcrt.getch()
