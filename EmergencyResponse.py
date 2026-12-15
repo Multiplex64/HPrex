@@ -23,21 +23,6 @@ def PrintColor(text, color):
 def ClearScreen():
     os.system('cls' if os.name == 'nt' else 'clear')
     
-def CreateNewUser(): # Username: TheKamni; PW: 4731
-    ui = input("Create a usename. Spaces will be removed:\n")
-    
-    # Notify the user and Remove spaces in the input
-    
-    # Make sure the input is not empty excluding spaces
-    while ui.replace(" ", "") == "":
-        ui = input("Please enter an input: ")
-    
-    # Remove spaces
-    ui = ui.replace(" ", "")
-    
-    # Return the final, parsed input
-    return ui
-
 def PostText(text):
     postText ="?text="
     stringURL = url + username + postText + text
