@@ -1,11 +1,9 @@
 import requests as r
 import os
 import msvcrt
-import csv
-from io import StringIO
 from datetime import datetime
 
-url = "https://docs.google.com/spreadsheets/d/1-17ebWfdgxAymW_zsACmyYtVphz0lItj0oXrTPSUTmY/export?format=csv"
+url = "https://cs-api.pltw.org/"
 newUser = "newuser/"
 incrementURL = "/increment?id="
 
