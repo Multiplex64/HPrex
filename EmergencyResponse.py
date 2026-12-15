@@ -45,7 +45,7 @@ while True:
     ClearScreen()
     PrintColor("Welcome to the Automatic Emergency Response System (requires manual input)!", "green")
     print("\nPress G to get current items")
-    print("Press P to post a new item")
+    print("Press P to post a new emergency")
     print("Press I to increment an item")
     print("Press Q to quit/log out")
     ui = msvcrt.getch()
@@ -68,11 +68,29 @@ while True:
     # ========== Post Data ==========
     if ui == b"p":
         ClearScreen()
-        post = input("What would you like to post?\n")
+        PrintColor("Press a number to select emergency:", "yellow")
+        print("1. Fire")
+        print("2. Earthquake")
+        print("3. Intruder")
+        
+        while True:
+            emergency = msvcrt.getch()
+
+            if emergency == b"1":        
+                post = "Fire"
+                break
+            elif emergency == b"2":
+                post = "Earthquake"
+                break
+            elif emergency == b"3":
+                post = "Intruder"
+                break
+            else:
+                continue
         
         # Post the item
         PostText(post)
-        PrintColor("Successfully posted item: " + post, "green")
+        PrintColor("Successfully posted Emergency: " + post, "green")
         print("Press any key to continue")
         
         msvcrt.getch()
