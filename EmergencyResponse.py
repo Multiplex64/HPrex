@@ -5,7 +5,7 @@ from datetime import datetime
 
 url = "https://cs-api.pltw.org/"
 username = "HP_rex"
-Password = "4416"
+password = "4416"
 incrementURL = "/increment?id="
 
 def PrintColor(text, color):
