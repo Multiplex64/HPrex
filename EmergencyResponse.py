@@ -4,7 +4,8 @@ import msvcrt
 from datetime import datetime
 
 url = "https://cs-api.pltw.org/"
-username = "HPrex"
+username = "HP_rex"
+Password = "4416"
 incrementURL = "/increment?id="
 
 def PrintColor(text, color):
