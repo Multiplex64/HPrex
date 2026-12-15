@@ -71,7 +71,7 @@ while True:
         post = input("What would you like to post?\n")
         
         # Post the item
-        PostText(username, post)
+        PostText(post)
         PrintColor("Successfully posted item: " + post, "green")
         print("Press any key to continue")
         
@@ -121,7 +121,7 @@ while True:
             
             while counter < spamNum:
                 counter += 1
-                PostText(username, post)
+                PostText(post)
 
                 # GUI to show spamming progress
                 ClearScreen()
