@@ -54,10 +54,6 @@ def IncrementItem(username):
     print(res.text)
     print(res.status_code)
     print(res.url)
-    
-def ResetEndpoint(username):
-    # Trying to find a method to make the code reset
-    r.post(url + username + "/reset")
 
 # Main Code
 while True:
@@ -66,7 +62,6 @@ while True:
     print("\nPress G to get current items")
     print("Press P to post a new item")
     print("Press I to increment an item")
-    PrintColor("Press R to reset all data (OBSOLETE)", "red")
     print("Press Q to quit/log out")
     ui = msvcrt.getch()
     
@@ -105,21 +100,7 @@ while True:
         print("Press any key to continue")
         
         msvcrt.getch()
-        
-    # ========== Reset all data ==========
-    if ui == b"r":
-        # Reset data
-        PrintColor("\nARE YOU SURE YOU WOULD LIKE TO PERMANENTLY DELETE ALL DATA?", "red")
-        PrintColor("THIS ACTION IS PERMANENT AND COMPLETELY IRREVERSIBLE!!!", "red")
-        confirm = input("Enter Y/N as your confirmation: ")
-        
-        if confirm.lower() == "y":
-            # Code for resetting (does not work yet)
-            ResetEndpoint(username)
-            print("Press any key to continue")
-            
-            msvcrt.getch()
-                
+                    
     # ========== Quit ==========
     if ui == b"q":
         ClearScreen()
