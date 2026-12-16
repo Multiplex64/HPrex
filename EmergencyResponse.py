@@ -167,7 +167,7 @@ while True:
         print("© 2026 Savin Mak, Viraj Jaura, Woobin Lee")
         print("The creator retains ownership of the source files and grants a limited license for permitted use only.")
         print("You may not redistribute, resell, sublicense, lease, or transfer the files on their own.")
-        print("This is prohibited under HPrex §23, article 4.")
+        print("This is prohibited under HPrex §23, article IV.")
         print("Confirm that you have the proper authority to use this application before proceeding.")
         print("Further usage of this app implies that you agree to the terms and conditions, found below:")
         PrintColor("\033[4mHPrex.gov/root/terms/index.htm\033[0m", "blue")
