@@ -57,8 +57,6 @@ while True:
         PrintColor("Here is your data:\n", "blue")
         # Get code
         response = r.get(url + username)
-        print(response.status_code)
-        print(response.headers)
         print(response.text)
         
         PrintColor("\nEnd of records", "blue")
@@ -66,7 +64,7 @@ while True:
         
         msvcrt.getch()
     
-    # ========== Post Data ==========
+    # ========== Notify Emergency ==========
     if ui == b"n":
         ClearScreen()
         PrintColor("What kind of emergency is it?", "yellow")
@@ -127,7 +125,7 @@ while True:
         
         msvcrt.getch()
         
-    # ========== Increment Data ==========
+    # ========== Mark Resolved ==========
     if ui == b"r":
         ClearScreen()
         IncrementItem(username)
