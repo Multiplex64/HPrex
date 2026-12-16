@@ -73,13 +73,13 @@ while True:
             
             if value > 0:
                 PrintColor(f"{label}: Resolved", "green")
-                # resolvedEmergencies += 1
+                resolvedEmergencies += 1
             else:
                 PrintColor(f"{label}: Unresolved", "yellow")
-                # unresolvedEmergencies += 1
+                unresolvedEmergencies += 1
         
-        # print("Resolved Emergencies: " + str(resolvedEmergencies))
-        # print("Unresolved Emergencies: " + str(unresolvedEmergencies))
+        print("\nResolved Emergencies: " + str(resolvedEmergencies))
+        print("Unresolved Emergencies: " + str(unresolvedEmergencies))
         print("Total Emergencies: " + str(totalEmergencies))
         
         PrintColor("\nEnd of records", "blue")
