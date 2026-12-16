@@ -65,16 +65,22 @@ while True:
         strings = data["strings"]
         values = data["values"]
         
+        resolvedEmergencies = 0
+        unresolvedEmergencies = 0
         totalEmergencies = len(strings)
         
         for label, value in zip(strings, values):
             
             if value > 0:
                 PrintColor(f"{label}: Resolved", "green")
+                # resolvedEmergencies += 1
             else:
                 PrintColor(f"{label}: Unresolved", "yellow")
+                # unresolvedEmergencies += 1
         
-        print("\nTotal Records: " + str(totalEmergencies))
+        # print("Resolved Emergencies: " + str(resolvedEmergencies))
+        # print("Unresolved Emergencies: " + str(unresolvedEmergencies))
+        print("Total Emergencies: " + str(totalEmergencies))
         
         PrintColor("\nEnd of records", "blue")
         print("Press any key to continue")
@@ -166,7 +172,7 @@ while True:
         PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
         PrintColor("SYSTEM BREACH!!!", "red")
         print("\nDO NOT Press S to overload the API with false emergencies.")
-        print("DO NOT press R to mark ALL emergencies as resolved")
+        print("DO NOT press R to mark ALL emergencies as resolved unauthorized")
         
         navigation = msvcrt.getch()
         
