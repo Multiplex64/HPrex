@@ -63,7 +63,11 @@ while True:
         values = data["values"]
         
         for label, value in zip(strings, values):
-            print(f"{label}: {value}")
+            
+            if value > 0:
+                PrintColor(f"{label}: Resolved", "green")
+            else:
+                PrintColor(f"{label}: Unresolved", "yellow")
         
         PrintColor("\nEnd of records", "blue")
         print("Press any key to continue")
