@@ -57,7 +57,13 @@ while True:
         PrintColor("Here is your data:\n", "blue")
         # Get code
         response = r.get(url + username)
-        print(response.text)
+        data = response.json()
+        
+        strings = data["strings"]
+        values = data["values"]
+        
+        for label, value in zip(strings, values):
+            print(f"{label}: {value}")
         
         PrintColor("\nEnd of records", "blue")
         print("Press any key to continue")
