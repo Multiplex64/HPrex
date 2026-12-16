@@ -9,5 +9,7 @@ App currently includes:
 - [X] Intuitive hacking capabilities
 - [X] Official information
 
+Link to the [demo presentation](https://docs.google.com/presentation/d/107ugWlqZsRU6pjBvTK8SI9i-b-WBdfuj1_vFjbaH89w/edit?usp=sharing)
+
 If you have Python installed on your computer, you can directly run EmergencyResponse.py to execute the script.
 Otherwise, you will need to wait for the EXE version to release.
