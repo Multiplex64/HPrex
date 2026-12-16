@@ -77,8 +77,9 @@ while True:
         print("5. Hurricane")
         print("6. Intruder")
         print("7. Bomb Threat")
-        print("8. Nuclear Crisis")
-        print("9. Other (type)")
+        print("8. Volcanic Eruption")
+        print("9. Nuclear Crisis")
+        print("X. Other (type)")
         
         while True:
             emergency = msvcrt.getch()
@@ -105,9 +106,12 @@ while True:
                 post = "Bomb Threat"
                 break
             elif emergency == b"8":
-                post = "Nuclear Crisis"
+                post = "Volcanic Eruption"
                 break
             elif emergency == b"9":
+                post = "Nuclear Crisis"
+                break
+            elif emergency == b"x":
                 ClearScreen()
                 PrintColor("You selected \"Other\"", "yellow")
                 PrintColor("Please specify your emergency in as little words as possible:", "yellow")
