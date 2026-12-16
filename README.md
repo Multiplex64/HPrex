@@ -11,5 +11,8 @@ App currently includes:
 
 Link to the [demo presentation](https://docs.google.com/presentation/d/107ugWlqZsRU6pjBvTK8SI9i-b-WBdfuj1_vFjbaH89w/edit?usp=sharing)
 
-If you have Python installed on your computer, you can directly run EmergencyResponse.py to execute the script.
-Otherwise, you will need to wait for the EXE version to release.
+Using the release:
+- If you have Python installed on your computer, you can directly run EmergencyResponse.py to execute the script.
+- Editing the Python Script file will only be allowed under certain conditions (see terms and conditions in the app).
+- Everyone may use the executable (HP_rez.exe) found in the "executable" folder.
+- **API RESET IS STRICTLY RESTRICTED TO DEVELOPERS ONLY. UNAUTHORIZED RESET OF THE API WILL RESULT IN IMMEDIATE TERMINATION OF LIFE.**
