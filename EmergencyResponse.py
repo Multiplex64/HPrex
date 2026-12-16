@@ -8,6 +8,9 @@ username = "HP_rex"
 password = "4416"
 incrementURL = "/increment?id="
 
+# Preinitialize for Hacker Mode potential intended bug
+totalEmergencies = None
+
 # URL for resetting just in case we need it eventually
 resetURL = url+"/reset?password="+str(password)
 
@@ -62,12 +65,16 @@ while True:
         strings = data["strings"]
         values = data["values"]
         
+        totalEmergencies = len(strings)
+        
         for label, value in zip(strings, values):
             
             if value > 0:
                 PrintColor(f"{label}: Resolved", "green")
             else:
                 PrintColor(f"{label}: Unresolved", "yellow")
+        
+        print("\nTotal Records: " + str(totalEmergencies))
         
         PrintColor("\nEnd of records", "blue")
         print("Press any key to continue")
@@ -159,13 +166,14 @@ while True:
         PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
         PrintColor("SYSTEM BREACH!!!", "red")
         print("\nDO NOT Press S to overload the API with false emergencies.")
+        print("DO NOT press R to mark ALL emergencies as resolved")
         
         navigation = msvcrt.getch()
         
         # Spam a user
         if navigation == b"s":
             ClearScreen()
-            post = input("What 'emergency 'would you like to spam?\n")
+            post = input("What \"emergency\" would you like to spam?\n")
             spamNum = input("How many times would you like to spam it? ")
             
             while not spamNum.isdigit():
@@ -194,6 +202,25 @@ while True:
             print("Press any key to continue")
             
             msvcrt.getch()
+            
+        if navigation == b"r":
+            counter = 0
+            if totalEmergencies is None:
+                PrintColor("\nError. Not enough data for sabotage. Please get records to steal enough data.", "red")
+                print("Press any key to return")
+                msvcrt.getch()
+                
+            else:
+                while counter < totalEmergencies:
+                    counter += 1
+                    ClearScreen()
+                    PrintColor("Marking...\n" + str(counter) + "/" + str(totalEmergencies) + " iterations complete...", "yellow")
+                    res = r.post(url + username + incrementURL + str(counter))
+                ClearScreen()
+                PrintColor("All emergencies marked as resolved", "green")
+                print("\nPress any key to continue...")
+                
+                msvcrt.getch()
         
         else:
             continue
