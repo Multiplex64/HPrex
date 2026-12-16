@@ -170,7 +170,7 @@ while True:
         print("This is prohibited under HPrex §23, article IV.")
         print("Confirm that you have the proper authority to use this application before proceeding.")
         print("Further usage of this app implies that you agree to the terms and conditions, found below:")
-        PrintColor("\033[4mHPrex.gov/root/terms/index.htm\033[0m", "blue")
+        PrintColor("\033[4mhprex.gov/root/terms/index.htm\033[0m", "blue")
         PrintColor("Failure to comply with our terms will result in your immediate extermination via an unreported nuclear fallout.", "red")
         
         print("\nPress any key to continue...")
