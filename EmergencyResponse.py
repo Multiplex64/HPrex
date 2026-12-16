@@ -78,11 +78,11 @@ while True:
     print("Press R to mark an emergency as resolved")
     print("Press I for app info")
     print("Press Q to quit")
-    ui = getch()
+    ui = getch().lower()
     print(ui)
     
     # ========== Get Data ==========
-    if ui == b"g":
+    if ui == "g":
         ClearScreen()
         PrintColor("Here is your data:\n", "blue")
         # Get code
@@ -116,7 +116,7 @@ while True:
         getch()
     
     # ========== Notify Emergency ==========
-    if ui == b"n":
+    if ui == "n":
         ClearScreen()
         PrintColor("What kind of emergency is it?", "yellow")
         print("1. Fire")
@@ -133,34 +133,34 @@ while True:
         while True:
             emergency = getch()
 
-            if emergency == b"1":        
+            if emergency == "1":        
                 post = "Fire"
                 break
-            elif emergency == b"2":
+            elif emergency == "2":
                 post = "Earthquake"
                 break
-            elif emergency == b"3":
+            elif emergency == "3":
                 post = "Tsunami"
                 break
-            elif emergency == b"4":
+            elif emergency == "4":
                 post = "Tornado"
                 break
-            elif emergency == b"5":
+            elif emergency == "5":
                 post = "Hurricane"
                 break
-            elif emergency == b"6":
+            elif emergency == "6":
                 post = "Intruder"
                 break
-            elif emergency == b"7":
+            elif emergency == "7":
                 post = "Bomb Threat"
                 break
-            elif emergency == b"8":
+            elif emergency == "8":
                 post = "Volcanic Eruption"
                 break
-            elif emergency == b"9":
+            elif emergency == "9":
                 post = "Nuclear Crisis"
                 break
-            elif emergency == b"x":
+            elif emergency == "x":
                 ClearScreen()
                 PrintColor("You selected \"Other\"", "yellow")
                 PrintColor("Please specify your emergency in as little words as possible:", "yellow")
@@ -177,7 +177,7 @@ while True:
         getch()
         
     # ========== Mark Resolved ==========
-    if ui == b"r":
+    if ui == "r":
         ClearScreen()
         IncrementItem(username)
         PrintColor("Emergency marked as resolved.", "blue")
@@ -187,7 +187,7 @@ while True:
                  
                  
     # ========== Info ==========    
-    if ui == b"i":
+    if ui == "i":
         ClearScreen()
         PrintColor("Full App Name: HPrex™ (Hyper Protective Rapid Emergency Xterminator)", "blue")
         print("© 2026 Savin Mak, Viraj Jaura, Woobin Lee")
@@ -204,7 +204,7 @@ while True:
         getch()
 
     # ========== Quit ==========
-    if ui == b"q":
+    if ui == "q":
         ClearScreen()
         PrintColor("Thank you for using this tool!", "blue")
         PrintColor("We hope you will encounter another emergency, so that you may use this tool again", "blue")
@@ -214,7 +214,7 @@ while True:
             break
         
     # ========== Hacker Mode ==========
-    if ui == b"h":
+    if ui == "h":
         ClearScreen()
         PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
         PrintColor("SYSTEM BREACH!!!", "red")
@@ -224,7 +224,7 @@ while True:
         navigation = getch()
         
         # Spam a user
-        if navigation == b"s":
+        if navigation == "s":
             ClearScreen()
             post = input("What \"emergency\" would you like to spam?\n")
             spamNum = input("How many times would you like to spam it? ")
@@ -256,7 +256,7 @@ while True:
             
             getch()
             
-        if navigation == b"r":
+        if navigation == "r":
             counter = 0
             if totalEmergencies is None:
                 PrintColor("\nError. Not enough data for sabotage. Please get records to steal enough data.", "red")
