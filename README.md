@@ -1,8 +1,13 @@
+# HPrex™ (Hyper Protective Rapid Emergency Xterminator)
+© 2026 Savin Mak, Viraj Jaura, Woobin Lee
+
 This is our final for CSE, an Emergency Response app using PLTW's API.
 
-The final app will (probably) include:
+App currently includes:
 - [X] The ability to send out a message to warn others
 - [X] The ability to mark an emergency as resolved
 - [X] Intuitive hacking capabilities
 - [X] Official information
-- [ ] The ability to play sounds???
+
+If you have Python installed on your computer, you can directly run EmergencyResponse.py to execute the script.
+Otherwise, you will need to wait for the EXE version to release.
