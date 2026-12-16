@@ -40,15 +40,12 @@ def IncrementItem(username):
         print("Please enter a whole number")
         index = input()
     res = r.post(url + username + incrementURL + index)
-    print(res.text)
-    print(res.status_code)
-    print(res.url)
-
+    
 # Main Code
 while True:
     ClearScreen()
     PrintColor("Welcome to the Automatic Emergency Response System (requires manual input)!", "green")
-    print("\nPress G to get emergency history")
+    print("\nPress G to get emergency records")
     print("Press N to notify of an emergency")
     print("Press R to mark an emergency as resolved")
     print("Press Q to quit")
@@ -64,7 +61,7 @@ while True:
         print(response.headers)
         print(response.text)
         
-        PrintColor("\nEnd of data", "blue")
+        PrintColor("\nEnd of records", "blue")
         print("Press any key to continue")
         
         msvcrt.getch()
@@ -114,14 +111,14 @@ while True:
                 ClearScreen()
                 PrintColor("You selected \"Other\"", "yellow")
                 PrintColor("Please specify your emergency in as little words as possible:", "yellow")
-                post = "Other: \"" + input() + "\""
+                post = "Other: " + input()
                 break
             else:
                 continue
         
         # Post the item
         Post(post)
-        PrintColor("\nSuccessfully posted Emergency: " + post, "green")
+        PrintColor("\nSuccessfully Notified: " + post, "green")
         print("Press any key to continue")
         
         msvcrt.getch()
