@@ -119,7 +119,7 @@ while True:
                 ClearScreen()
                 PrintColor("You selected \"Other\"", "yellow")
                 PrintColor("Please specify your emergency in as little words as possible:", "yellow")
-                post = "Other: " + input()
+                post = "Other - " + input()
                 break
             else:
                 continue
