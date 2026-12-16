@@ -51,6 +51,7 @@ while True:
     print("\nPress G to get emergency records")
     print("Press N to notify of an emergency")
     print("Press R to mark an emergency as resolved")
+    print("Press I for app info")
     print("Press Q to quit")
     ui = msvcrt.getch()
     
@@ -78,12 +79,13 @@ while True:
                 PrintColor(f"{label}: Unresolved", "yellow")
                 unresolvedEmergencies += 1
         
-        print("\nResolved Emergencies: " + str(resolvedEmergencies))
-        print("Unresolved Emergencies: " + str(unresolvedEmergencies))
-        print("Total Emergencies: " + str(totalEmergencies))
-        
         PrintColor("\nEnd of records", "blue")
-        print("Press any key to continue")
+        
+        PrintColor("\nResolved Emergencies: " + str(resolvedEmergencies), "green")
+        PrintColor("Unresolved Emergencies: " + str(unresolvedEmergencies), "yellow")
+        PrintColor("Total Emergencies: " + str(totalEmergencies), "blue")
+        
+        print("\nPress any key to continue...")
         
         msvcrt.getch()
     
@@ -144,7 +146,7 @@ while True:
         # Post the item
         Post(post)
         PrintColor("\nSuccessfully Notified: " + post, "green")
-        print("Press any key to continue")
+        print("Press any key to continue...")
         
         msvcrt.getch()
         
@@ -153,18 +155,30 @@ while True:
         ClearScreen()
         IncrementItem(username)
         PrintColor("Emergency marked as resolved.", "blue")
-        print("Press any key to continue")
+        print("Press any key to continue...")
         
         msvcrt.getch()
-                    
+                 
+                 
+    # ========== Info ==========    
+    if ui == b"i":
+        ClearScreen()
+        PrintColor("Full App Name: HPrex™ (Hyper Protective Rapid Emergency Xterminator)", "blue")
+        print("© 2026 Savin Mak, Viraj Jaura, Woobin Lee")
+        
+        print("\nPress any key to continue...")
+        
+        msvcrt.getch()
+
     # ========== Quit ==========
     if ui == b"q":
         ClearScreen()
-        PrintColor("Only the predator emerges from the hunt...\nAnd you...are no predator...", "red")
-        print("\nPress any key to exit")
+        PrintColor("Thank you for using this tool!", "blue")
+        PrintColor("We hope you will encounter another emergency, so that you may use this tool again", "blue")
+        print("\nPress any key to exit...")
         
         if msvcrt.getch():
-            break    
+            break
         
     # ========== Hacker Mode ==========
     if ui == b"h":
@@ -205,7 +219,7 @@ while True:
             
             PrintColor("\nSpam complete!", "green")
             print("Operation took " + str(duration) + " seconds")
-            print("Press any key to continue")
+            print("Press any key to continue...")
             
             msvcrt.getch()
             
