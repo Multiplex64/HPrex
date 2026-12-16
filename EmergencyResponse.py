@@ -20,7 +20,10 @@ if sys.platform == "win32":
     import msvcrt
 
     def getch() -> str:
-        return getch().decode("utf-8", errors="ignore")
+        ch = msvcrt.getch()
+        if ch in (b"\x00", b"\xe0"):
+            ch += msvcrt.getch()
+        return ch.decode("utf-8", errors="replace")
 else:
     import termios
     import tty
