@@ -217,7 +217,7 @@ while True:
 
                 # GUI to show spamming progress
                 ClearScreen()
-                PrintColor("Spamming '" + str(post) + "' ...\nProgress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
+                PrintColor("Spamming \"" + str(post) + "\" ...\nProgress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
                 
             # Record current time and subtract start time to find duration
             endTime = datetime.now()
