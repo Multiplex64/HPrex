@@ -156,9 +156,9 @@ while True:
     # ========== Hacker Mode ==========
     if ui == b"h":
         ClearScreen()
-        PrintColor("You have entered the ultra secret hacker mode.", "red")
-        PrintColor("Secret and dangerous hacker-mode functions have been unlocked.", "red")
-        print("\nPress S to spam a user")
+        PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
+        PrintColor("SYSTEM BREACH!!!", "red")
+        print("\nDO NOT Press S to overload API with false emergencies")
         
         navigation = msvcrt.getch()
         
