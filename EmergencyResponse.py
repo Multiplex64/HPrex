@@ -1,7 +1,8 @@
-import requests as r
-import os
 import msvcrt
+import os
 from datetime import datetime
+
+import requests as r
 
 url = "https://cs-api.pltw.org/"
 username = "HP_rex"
