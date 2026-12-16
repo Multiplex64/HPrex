@@ -40,11 +40,11 @@ else:
 def PrintColor(text, color):
     if color == "red":
         code = "\033[91m"
-    if color == "green":
+    elif color == "green":
         code = "\033[92m"
-    if color == "yellow":
+    elif color == "yellow":
         code = "\033[93m"
-    if color == "blue":
+    elif color == "blue":
         code = "\033[94m"
     else:
         raise ValueError
@@ -79,6 +79,7 @@ while True:
     print("Press I for app info")
     print("Press Q to quit")
     ui = getch()
+    print(ui)
     
     # ========== Get Data ==========
     if ui == b"g":
