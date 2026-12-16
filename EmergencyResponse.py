@@ -158,14 +158,14 @@ while True:
         ClearScreen()
         PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
         PrintColor("SYSTEM BREACH!!!", "red")
-        print("\nDO NOT Press S to overload API with false emergencies")
+        print("\nDO NOT Press S to overload the API with false emergencies")
         
         navigation = msvcrt.getch()
         
         # Spam a user
         if navigation == b"s":
             ClearScreen()
-            post = input("What would you like to spam?\n")
+            post = input("What 'emergency 'would you like to spam?\n")
             spamNum = input("How many times would you like to spam it? ")
             
             while not spamNum.isdigit():
@@ -183,7 +183,7 @@ while True:
 
                 # GUI to show spamming progress
                 ClearScreen()
-                PrintColor("Spamming...\n" + "Progress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
+                PrintColor("Spamming" + str(post) + "...\nProgress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
                 
             # Record current time and subtract start time to find duration
             endTime = datetime.now()
