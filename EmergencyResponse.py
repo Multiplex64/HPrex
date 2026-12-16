@@ -46,6 +46,8 @@ def PrintColor(text, color):
         code = "\033[93m"
     if color == "blue":
         code = "\033[94m"
+    else:
+        raise ValueError
     RESET = "\033[0m"
     
     print(f"{code}{text}{RESET}")
@@ -65,7 +67,7 @@ def IncrementItem(username):
     while(not (index.isdigit())):
         print("Please enter a whole number")
         index = input()
-    res = r.post(url + username + incrementURL + index)
+    r.post(url + username + incrementURL + index)
     
 # Main Code
 while True:
