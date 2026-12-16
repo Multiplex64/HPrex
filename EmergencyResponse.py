@@ -8,6 +8,9 @@ username = "HP_rex"
 password = "4416"
 incrementURL = "/increment?id="
 
+# URL for resetting just in case we need it eventually
+resetURL = url+"/reset?password="+str(password)
+
 def PrintColor(text, color):
     if color == "red":
         code = "\033[91m"
@@ -24,7 +27,7 @@ def PrintColor(text, color):
 def ClearScreen():
     os.system('cls' if os.name == 'nt' else 'clear')
     
-def PostText(text):
+def Post(text):
     postText ="?text="
     stringURL = url + username + postText + text
     
@@ -45,10 +48,10 @@ def IncrementItem(username):
 while True:
     ClearScreen()
     PrintColor("Welcome to the Automatic Emergency Response System (requires manual input)!", "green")
-    print("\nPress G to get current items")
-    print("Press P to post a new emergency")
-    print("Press I to increment an item")
-    print("Press Q to quit/log out")
+    print("\nPress G to get emergency history")
+    print("Press N to notify of an emergency")
+    print("Press R to mark an emergency as resolved")
+    print("Press Q to quit")
     ui = msvcrt.getch()
     
     # ========== Get Data ==========
@@ -67,12 +70,18 @@ while True:
         msvcrt.getch()
     
     # ========== Post Data ==========
-    if ui == b"p":
+    if ui == b"n":
         ClearScreen()
-        PrintColor("Press a number to select emergency:", "yellow")
+        PrintColor("What kind of emergency is it?", "yellow")
         print("1. Fire")
         print("2. Earthquake")
-        print("3. Intruder")
+        print("3. Tsunami")
+        print("4. Tornado")
+        print("5. Hurricane")
+        print("6. Intruder")
+        print("7. Bomb Threat")
+        print("8. Nuclear Crisis")
+        print("9. Other (type)")
         
         while True:
             emergency = msvcrt.getch()
@@ -84,23 +93,44 @@ while True:
                 post = "Earthquake"
                 break
             elif emergency == b"3":
+                post = "Tsunami"
+                break
+            elif emergency == b"4":
+                post = "Tornado"
+                break
+            elif emergency == b"5":
+                post = "Hurricane"
+                break
+            elif emergency == b"6":
                 post = "Intruder"
+                break
+            elif emergency == b"7":
+                post = "Bomb Threat"
+                break
+            elif emergency == b"8":
+                post = "Nuclear Crisis"
+                break
+            elif emergency == b"9":
+                ClearScreen()
+                PrintColor("You selected \"Other\"", "yellow")
+                PrintColor("Please specify your emergency in as little words as possible:", "yellow")
+                post = "Other: \"" + input() + "\""
                 break
             else:
                 continue
         
         # Post the item
-        PostText(post)
-        PrintColor("Successfully posted Emergency: " + post, "green")
+        Post(post)
+        PrintColor("\nSuccessfully posted Emergency: " + post, "green")
         print("Press any key to continue")
         
         msvcrt.getch()
         
     # ========== Increment Data ==========
-    if ui == b"i":
+    if ui == b"r":
         ClearScreen()
         IncrementItem(username)
-        PrintColor("Item incremented successfully.", "blue")
+        PrintColor("Emergency marked as resolved.", "blue")
         print("Press any key to continue")
         
         msvcrt.getch()
@@ -140,7 +170,7 @@ while True:
             
             while counter < spamNum:
                 counter += 1
-                PostText(post)
+                Post(post)
 
                 # GUI to show spamming progress
                 ClearScreen()
