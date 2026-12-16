@@ -166,11 +166,11 @@ while True:
         PrintColor("Full App Name: HPrex™ (Hyper Protective Rapid Emergency Xterminator)", "blue")
         print("© 2026 Savin Mak, Viraj Jaura, Woobin Lee")
         print("The creator retains ownership of the source files and grants a limited license for permitted use only.")
-        print("You may not redistribute, resell, sublicense, lease, or transfer the files on their own, under HPrex §23, article 4.")
+        print("You may not redistribute, resell, sublicense, lease, or transfer the files on their own. This is prohibited under HPrex §23, article 4.")
         print("Confirm that you have the proper authority to use this application before proceeding.")
         print("Further usage of this app implies that you agree to the terms and conditions, found below:")
         PrintColor("\033[4mHPrex.gov/root/terms/index.htm\033[0m", "blue")
-        PrintColor("Failure to comply with our terms will result in your immediate extermination.", "red")
+        PrintColor("Failure to comply with our terms will result in your immediate extermination via an unreported nuclear fallout.", "red")
         
         print("\nPress any key to continue...")
         
