@@ -1,4 +1,3 @@
-import msvcrt
 import os
 from datetime import datetime
 
@@ -14,6 +13,26 @@ totalEmergencies = None
 
 # URL for resetting just in case we need it eventually
 resetURL = url+"/reset?password="+str(password)
+
+import sys
+
+if sys.platform == "win32":
+    import msvcrt
+
+    def getch() -> str:
+        return getch().decode("utf-8", errors="ignore")
+else:
+    import termios
+    import tty
+
+    def getch() -> str:
+        fd = sys.stdin.fileno()
+        old_settings = termios.tcgetattr(fd)
+        try:
+            tty.setraw(fd)
+            return sys.stdin.read(1)
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
 
 def PrintColor(text, color):
     if color == "red":
@@ -54,7 +73,7 @@ while True:
     print("Press R to mark an emergency as resolved")
     print("Press I for app info")
     print("Press Q to quit")
-    ui = msvcrt.getch()
+    ui = getch()
     
     # ========== Get Data ==========
     if ui == b"g":
@@ -88,7 +107,7 @@ while True:
         
         print("\nPress any key to continue...")
         
-        msvcrt.getch()
+        getch()
     
     # ========== Notify Emergency ==========
     if ui == b"n":
@@ -106,7 +125,7 @@ while True:
         print("X. Other (type)")
         
         while True:
-            emergency = msvcrt.getch()
+            emergency = getch()
 
             if emergency == b"1":        
                 post = "Fire"
@@ -149,7 +168,7 @@ while True:
         PrintColor("\nSuccessfully Notified: " + post, "green")
         print("Press any key to continue...")
         
-        msvcrt.getch()
+        getch()
         
     # ========== Mark Resolved ==========
     if ui == b"r":
@@ -158,7 +177,7 @@ while True:
         PrintColor("Emergency marked as resolved.", "blue")
         print("Press any key to continue...")
         
-        msvcrt.getch()
+        getch()
                  
                  
     # ========== Info ==========    
@@ -176,7 +195,7 @@ while True:
         
         print("\nPress any key to continue...")
         
-        msvcrt.getch()
+        getch()
 
     # ========== Quit ==========
     if ui == b"q":
@@ -185,7 +204,7 @@ while True:
         PrintColor("We hope you will encounter another emergency, so that you may use this tool again", "blue")
         print("\nPress any key to exit...")
         
-        if msvcrt.getch():
+        if getch():
             break
         
     # ========== Hacker Mode ==========
@@ -196,7 +215,7 @@ while True:
         print("\nDO NOT Press S to overload the API with false emergencies.")
         print("DO NOT press R to mark ALL emergencies as resolved unauthorized")
         
-        navigation = msvcrt.getch()
+        navigation = getch()
         
         # Spam a user
         if navigation == b"s":
@@ -229,14 +248,14 @@ while True:
             print("Operation took " + str(duration) + " seconds")
             print("Press any key to continue...")
             
-            msvcrt.getch()
+            getch()
             
         if navigation == b"r":
             counter = 0
             if totalEmergencies is None:
                 PrintColor("\nError. Not enough data for sabotage. Please get records to steal enough data.", "red")
                 print("Press any key to return")
-                msvcrt.getch()
+                getch()
                 
             else:
                 while counter < totalEmergencies:
@@ -248,7 +267,7 @@ while True:
                 PrintColor("All emergencies marked as resolved", "green")
                 print("\nPress any key to continue...")
                 
-                msvcrt.getch()
+                getch()
         
         else:
             continue
