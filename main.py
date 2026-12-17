@@ -1,7 +1,7 @@
-import requests as r
 import os
-import msvcrt
 from datetime import datetime
+
+import requests as r
 
 url = "https://cs-api.pltw.org/"
 username = "HP_rex"
@@ -14,15 +14,40 @@ totalEmergencies = None
 # URL for resetting just in case we need it eventually
 resetURL = url+"/reset?password="+str(password)
 
+import sys
+
+if sys.platform == "win32":
+    import msvcrt
+
+    def getch() -> str:
+        ch = msvcrt.getch()
+        if ch in (b"\x00", b"\xe0"):
+            ch += msvcrt.getch()
+        return ch.decode("utf-8", errors="replace")
+else:
+    import termios
+    import tty
+
+    def getch() -> str:
+        fd = sys.stdin.fileno()
+        old_settings = termios.tcgetattr(fd)
+        try:
+            tty.setraw(fd)
+            return sys.stdin.read(1)
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+
 def PrintColor(text, color):
     if color == "red":
         code = "\033[91m"
-    if color == "green":
+    elif color == "green":
         code = "\033[92m"
-    if color == "yellow":
+    elif color == "yellow":
         code = "\033[93m"
-    if color == "blue":
+    elif color == "blue":
         code = "\033[94m"
+    else:
+        raise ValueError
     RESET = "\033[0m"
     
     print(f"{code}{text}{RESET}")
@@ -42,7 +67,7 @@ def IncrementItem(username):
     while(not (index.isdigit())):
         print("Please enter a whole number")
         index = input()
-    res = r.post(url + username + incrementURL + index)
+    r.post(url + username + incrementURL + index)
     
 # Main Code
 while True:
@@ -53,10 +78,11 @@ while True:
     print("Press R to mark an emergency as resolved")
     print("Press I for app info")
     print("Press Q to quit")
-    ui = msvcrt.getch()
+    ui = getch().lower()
+    print(ui)
     
     # ========== Get Data ==========
-    if ui == b"g":
+    if ui == "g":
         ClearScreen()
         PrintColor("Here is your data:\n", "blue")
         # Get code
@@ -87,10 +113,10 @@ while True:
         
         print("\nPress any key to continue...")
         
-        msvcrt.getch()
+        getch()
     
     # ========== Notify Emergency ==========
-    if ui == b"n":
+    if ui == "n":
         ClearScreen()
         PrintColor("What kind of emergency is it?", "yellow")
         print("1. Fire")
@@ -105,36 +131,36 @@ while True:
         print("X. Other (type)")
         
         while True:
-            emergency = msvcrt.getch()
+            emergency = getch()
 
-            if emergency == b"1":        
+            if emergency == "1":        
                 post = "Fire"
                 break
-            elif emergency == b"2":
+            elif emergency == "2":
                 post = "Earthquake"
                 break
-            elif emergency == b"3":
+            elif emergency == "3":
                 post = "Tsunami"
                 break
-            elif emergency == b"4":
+            elif emergency == "4":
                 post = "Tornado"
                 break
-            elif emergency == b"5":
+            elif emergency == "5":
                 post = "Hurricane"
                 break
-            elif emergency == b"6":
+            elif emergency == "6":
                 post = "Intruder"
                 break
-            elif emergency == b"7":
+            elif emergency == "7":
                 post = "Bomb Threat"
                 break
-            elif emergency == b"8":
+            elif emergency == "8":
                 post = "Volcanic Eruption"
                 break
-            elif emergency == b"9":
+            elif emergency == "9":
                 post = "Nuclear Crisis"
                 break
-            elif emergency == b"x":
+            elif emergency == "x":
                 ClearScreen()
                 PrintColor("You selected \"Other\"", "yellow")
                 PrintColor("Please specify your emergency in as little words as possible:", "yellow")
@@ -148,20 +174,20 @@ while True:
         PrintColor("\nSuccessfully Notified: " + post, "green")
         print("Press any key to continue...")
         
-        msvcrt.getch()
+        getch()
         
     # ========== Mark Resolved ==========
-    if ui == b"r":
+    if ui == "r":
         ClearScreen()
         IncrementItem(username)
         PrintColor("Emergency marked as resolved.", "blue")
         print("Press any key to continue...")
         
-        msvcrt.getch()
+        getch()
                  
                  
     # ========== Info ==========    
-    if ui == b"i":
+    if ui == "i":
         ClearScreen()
         PrintColor("Full App Name: HPrex™ (Hyper Protective Rapid Emergency Xterminator)", "blue")
         print("© 2026 Savin Mak, Viraj Jaura, Woobin Lee")
@@ -175,30 +201,30 @@ while True:
         
         print("\nPress any key to continue...")
         
-        msvcrt.getch()
+        getch()
 
     # ========== Quit ==========
-    if ui == b"q":
+    if ui == "q":
         ClearScreen()
         PrintColor("Thank you for using this tool!", "blue")
         PrintColor("We hope you will encounter another emergency, so that you may use this tool again!", "blue")
         print("\nPress any key to exit...")
         
-        if msvcrt.getch():
+        if getch():
             break
         
     # ========== Hacker Mode ==========
-    if ui == b"h":
+    if ui == "h":
         ClearScreen()
         PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
         PrintColor("SYSTEM BREACH!!!", "red")
         print("\nDO NOT Press S to overload the API with false emergencies.")
         print("DO NOT press R to mark ALL emergencies as resolved unauthorized.")
         
-        navigation = msvcrt.getch()
+        navigation = getch()
         
         # Spam a user
-        if navigation == b"s":
+        if navigation == "s":
             ClearScreen()
             post = input("What \"emergency\" would you like to spam?\n")
             spamNum = input("How many times would you like to spam it? ")
@@ -228,14 +254,14 @@ while True:
             print("Operation took " + str(duration) + " seconds")
             print("Press any key to continue...")
             
-            msvcrt.getch()
+            getch()
             
-        if navigation == b"r":
+        if navigation == "r":
             counter = 0
             if totalEmergencies is None:
                 PrintColor("\nError. Not enough data for sabotage. Please get records to steal enough data.", "red")
                 print("Press any key to return")
-                msvcrt.getch()
+                getch()
                 
             else:
                 while counter < totalEmergencies:
@@ -247,7 +273,7 @@ while True:
                 PrintColor("All emergencies marked as resolved!", "green")
                 print("\nPress any key to continue...")
                 
-                msvcrt.getch()
+                getch()
         
         else:
             continue
