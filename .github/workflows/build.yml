@@ -18,9 +18,9 @@ jobs:
           - os: windows-latest
             artifact_name: my-app-windows
             bin_name: my-app.exe
-          - os: macos-latest
-            artifact_name: my-app-macos
-            bin_name: my-app
+          # - os: macos-latest
+          #   artifact_name: my-app-macos
+          #   bin_name: my-app
 
     runs-on: ${{ matrix.os }}
 
