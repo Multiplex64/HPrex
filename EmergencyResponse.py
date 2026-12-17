@@ -181,7 +181,7 @@ while True:
     if ui == b"q":
         ClearScreen()
         PrintColor("Thank you for using this tool!", "blue")
-        PrintColor("We hope you will encounter another emergency, so that you may use this tool again", "blue")
+        PrintColor("We hope you will encounter another emergency, so that you may use this tool again!", "blue")
         print("\nPress any key to exit...")
         
         if msvcrt.getch():
@@ -193,7 +193,7 @@ while True:
         PrintColor("ERROR!!! ERROR!!! ERROR!!!", "red")
         PrintColor("SYSTEM BREACH!!!", "red")
         print("\nDO NOT Press S to overload the API with false emergencies.")
-        print("DO NOT press R to mark ALL emergencies as resolved unauthorized")
+        print("DO NOT press R to mark ALL emergencies as resolved unauthorized.")
         
         navigation = msvcrt.getch()
         
@@ -218,7 +218,7 @@ while True:
 
                 # GUI to show spamming progress
                 ClearScreen()
-                PrintColor("Spamming \"" + str(post) + "\" ...\nProgress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
+                PrintColor("Spamming \"" + str(post) + "\"...\nProgress: " + str(counter) + "/" + str(spamNum) + " iterations", "yellow")
                 
             # Record current time and subtract start time to find duration
             endTime = datetime.now()
@@ -244,7 +244,7 @@ while True:
                     PrintColor("Marking...\n" + str(counter) + "/" + str(totalEmergencies) + " iterations complete...", "yellow")
                     res = r.post(url + username + incrementURL + str(counter))
                 ClearScreen()
-                PrintColor("All emergencies marked as resolved", "green")
+                PrintColor("All emergencies marked as resolved!", "green")
                 print("\nPress any key to continue...")
                 
                 msvcrt.getch()
