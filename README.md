@@ -14,5 +14,5 @@ Link to the [demo presentation](https://docs.google.com/presentation/d/107ugWlqZ
 Using the release:
 - If you have Python installed on your computer, you can directly run EmergencyResponse.py to execute the script.
 - Editing the Python Script file will only be allowed under certain conditions (see terms and conditions in the app).
-- Everyone may use the executable (HP_rez.exe) with no restrictions.
+- Everyone may use the executable (HP_rex.exe) with no restrictions.
 - **API RESET IS STRICTLY RESTRICTED TO DEVELOPERS ONLY. UNAUTHORIZED RESET OF THE API WILL RESULT IN IMMEDIATE TERMINATION OF LIFE.**
